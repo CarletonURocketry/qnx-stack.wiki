@@ -33,8 +33,8 @@ You can now remove the SD card!
 
 # Creating the Image
 
-Make sure you've followed the instructions in [Installing QNX Development Tools](./Installing QNX Development Tools.md)
-before attempting this. You will also need to install the wireless driver mentioned in that guide.
+Make sure you've followed the instructions in [Installing QNX Development Tools][install-dev-tools] before attempting
+this. You will also need to install the wireless driver mentioned in that guide.
 
 You will need:
 
@@ -87,3 +87,4 @@ heading.
 [cu-qnx-vid]: https://www.youtube.com/watch?v=y42V_7ZTa-s
 [rpi-git]: https://github.com/raspberrypi/firmware/tree/master/boot
 [rpi4-build]: https://github.com/CarletonURocketry/qnx-guide/blob/main/rpi4.build
+[install-dev-tools]: https://github.com/CarletonURocketry/qnx-stack/wiki/Installing-QNX-Development-Tools

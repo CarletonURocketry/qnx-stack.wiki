@@ -7,8 +7,8 @@ In order to use this repository you will need:
 
 # Setting Up
 
-If you need a guide on how to install the QNX developer tools from the QNX Software Development Platform, please see the
-[qnx-guide][qnx-guide] repository.
+This guide assumes that you have already followed the [Installing QNX Development Tools][install-dev-tools] guide and
+have all of the QNX development tools on your system.
 
 ## Cloning the Repo
 
@@ -103,7 +103,7 @@ There are many different `@` tags in JavaDoc, but we will only use a subset.
 
 <!--- Links --->
 
-[qnx-guide]: https://github.com/CarletonURocketry/qnx-guide
 [contrib-guide]: https://github.com/CarletonURocketry/qnx-stack/blob/main/CONTRIBUTING.md
 [javadoc-docs]: https://www.tutorialspoint.com/java/java_documentation.htm
 [doxygen-docs]: https://www.doxygen.nl/
+[install-dev-tools]: https://github.com/CarletonURocketry/qnx-stack/wiki/Installing-QNX-Development-Tools
