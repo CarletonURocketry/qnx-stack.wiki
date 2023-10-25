@@ -15,7 +15,7 @@ Notes". You may follow the instructions for your operating system under the head
 Once installation is complete, the software center should launch and prompt you for your myQNX credentials. Login to
 continue.
 
-# Installing Tools
+# Installing QNX Tools
 
 You will need some development tools in order to develop for QNX. **Whenever prompted, select the update policy of
 liberal.**
@@ -59,5 +59,33 @@ Click on "Manage Installation" and navigate to the "Available" tab. In this tab,
 
 Follow the installation prompts as before, using the liberal update policy and default installation locations.
 
+# Other Tools
+
+Some other tools will be useful to have on your system for developing with QNX.
+
+## Python Serial Tools
+
+For interacting with the QNX Korn shell over serial, we will need a serial interface. PuTTY does not allow us to type
+over some TTL cables, which is why the Python serial tools are recommended. They also run in the terminal alongside
+other development tools, which is convenient.
+
+### Linux Installation
+
+Run `pip install pyserial` to install the module. You may need to use `pip3`.
+
+If you are on an Arch-based system, you will need to run `pacman -S python-pyserial` to install this globally without
+incurring the "externally managed environment" error.
+
+You can then use the tool to list connected serial devices using `python3 -m serial.tools.list_ports`.
+You can connect to a serial device using `python3 -m serial.tools.miniterm <port> 115200`. This may require `sudo`.
+
+### Windows Installation
+
+Run `pip install pyserial` to install the module.
+
+You can then use the tool to list connected serial devices using `python3 -m serial.tools.list_ports`.
+You can connect to a serial device using `python3 -m serial.tools.miniterm <port> 115200`.
+
 <!--- Links --->
+
 [qnx-sc-download]: https://www.qnx.com/download/index.html
