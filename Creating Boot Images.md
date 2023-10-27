@@ -88,6 +88,8 @@ In order to set up SSH for remote login and SCP, follow the [QNX provided guide]
 To generate our keys, we will be using RSA. Please use the command:
 `ssh-keygen -t rsa -b 1024 -f /etc/ssh/ssh_host_rsa_key -N ''`
 
+Note that `sshd` needs to be run each time the Pi is booted.
+
 <!--- Links --->
 
 [ttl-image]: https://canada.newark.com/productimages/standard/en_US/5017050.jpg
