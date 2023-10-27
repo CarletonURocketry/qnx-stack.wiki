@@ -7,6 +7,11 @@ In order to use this repository you will need:
 
 # Setting Up
 
+This guide assumes that you have already followed the [Installing QNX Development Tools][install-dev-tools] guide and
+have all of the QNX development tools on your system.
+
+## Cloning the Repo
+
 You should clone this repository using the `--recursive` flag in order to clone the repository _and_ it's sub modules.
 
 If you make any changes to a sub module, those changes will have to go through the pull request/merge process enforced
@@ -15,7 +20,7 @@ for that sub module's repository.
 Changes made on any of the files that are native to the qnx-stack repository will go through the pull request/merge
 process enforced here. See the [contributing guidelines][contrib-guide] for what is enforced on this repository.
 
-# Maintenance
+## Maintenance
 
 As described above, do all sub module specific work within the appropriate sub module directory. Changes will be handled
 by the sub module's repository. As you perform changes, you will notice that the main repository will list sub module
@@ -50,6 +55,175 @@ the changes every time you modify the qnx-stack native files instead.
 As mentioned previously, use `git submodule update --recursive` to update all sub modules. Because this is verbose, it
 is baked into the project Makefile. Run `make update` instead.
 
+## Workflows
+
+### Formatting
+
+All of the repositories enforce formatted code using `clang-format`. You do not need to install anything additional to
+use `clang-format` on your code; `git` comes with the utility, which you can use by running `git clang-format`.
+
+Your workflow should be as follows:
+
+1. Modify the code however you please.
+2. Stage your changes by using `git add <files to stage>`
+3. Format your code using `git clang-format`
+4. Stage your changes again
+5. Commit your changes with a meaningful commit message
+6. Push your changes once you've committed everything you want to change
+
+At this point, your pull request should pass all the formatting checks. If it doesn't, check the job status output and
+see what wasn't formatted correctly. You can re-run `clang-format` using the steps above, or you can fix it by hand and
+commit your changes (a commit message of `"Fixed formatting."` is fine in this case).
+
+**If this sounds like too much work, see [Configuring Your Editor](#configuring-your-editor) to see how you can format
+on save.**
+
+### Documentation
+
+Your pull request will never fail a workflow due to documentation issues, but others may request you add documentation
+before getting approving reviews.
+
+All documentation is automatically generated using [Doxygen][doxygen-docs] and then hosted on GitHub pages. This means
+you must write your documentation in a certain format. This format is called [JavaDoc][javadoc-docs] style. You can
+check out the guide on how to write in that format, or wing it by looking at how other documentation in the repositories
+has been written.
+
+**The key for Java-Doc is that comments must begin in a double star:**
+
+```c
+/**  <--- Notice this double star
+* Here you write whatever you want about your code.
+* @param example Here you can write a description for parameters
+*/
+```
+
+There are many different `@` tags in JavaDoc, but we will only use a subset.
+
+## Configuring Your Editor
+
+# Developing
+
+## Setting Up The Environment
+
+In order to develop for QNX, you will need several tools. The main tool we use is QNX's C compiler, `qcc`. This tool
+requires certain environment variables to be set in order to do its job. QNX includes scripts to set up this environment
+with your installation.
+
+### Windows
+
+QNX has not yet supported Powershell for its scripts, and I have been unable to replicate the scripts for Powershell
+yet. You will need to use Windows' command shell (`cmd.exe`), or you can run the `cmd` command from your Powershell
+instance to switch shells.
+
+Once you're in the command shell, you will need to run the `qnxsdp-env.bat` file located in the `\qnx710` installation
+directory. The full path to that file might look something like `C:/Users/<your username>/qnx710/qnxsdp-env.bat`. Once
+your type this path into your command shell and hit enter, you will see all the environment variables printed. Your QNX
+environment is now set up, and you can use `qcc`.
+
+You will also notice that you have access to common POSIX commands, like `ls`. You will also be using a QNX version of
+`make` (instead of whatever version you have installed) which can run Makefiles as though they are executed in a bash
+shell.
+
+### Linux
+
+You will need to `source` the `qnxsdp-env.sh` script located in your `/qnx710` directory. The full path to that file
+should be `~/qnx710/qnxsdp-env.sh` (assuming you selected the default install location). Once sourced, you should see
+the environment variables printed out to your console. You can now use `qcc`.
+
+## Configuring Your Editor
+
+If your editor has a Language Server Protocol (LSP) which requires a `compile_commands.json` file to provide proper
+auto completion and linting (such as `clangd`), you should install the `compiledb` Python module.
+
+### Linux
+
+You can run `python3 -m compiledb make all` in the repository directory (do this on a per module basis instead of for
+the whole `qnx-stack` repository) to generate the `compile_commands.json` file. This will be ignored by git.
+
+### Windows
+
+You can run `py -m compiledb make all` in the repository directory (do this on a per module basis instead of for the
+whole `qnx-stack` repository) to generate the `compile_commands.json` file. This will be ignored by git.
+
+# Testing On The Pi
+
+In order to test on the Raspberry Pi, you will need to transfer the module binaries to it (as well as all files used for
+testing). Then you will need to log in to the Pi and actually run your tests.
+
+## Uploading Binaries
+
+There are two ways to upload binaries to the Raspberry Pi. The first way is through the QNX Momentics IDE, and the
+second is via SSH.
+
+### Via Momentics
+
+The QNX Momentics IDE is, quite frankly, terrible. This method of uploading binaries is not recommended for that reason.
+
+1. Open the QNX Momentics IDE
+2. Right click on the project explorer window and select `Import`
+3. Choose the "C/C++" folder and select the type of "C/C++ Executable". Click next.
+4. Your binary parser will be "Elf parser". Browse for your executable. You'll want to select the `nto-aarch64-o.le`
+   binary from the module's repository directory. If it's not there, make sure you've run `make all`.
+5. Leave the defaults.
+6. Click finish.
+
+Repeat the steps above for each binary you want to transfer to the Pi. You'll only have to import each one once, they
+will update when you recompile.
+
+You will see all the binaries listed in the project explorer window. To upload one to the Pi, do the following:
+
+1. Expand the project folder to see the "module name - \[aarc64/le\]" with the bug icon next to it.
+2. Right click that binary and select "C/C++ QNX Application".
+3. Select a target. If you haven't already configured one, click "New QNX Target" and enter the Pi's IP which you found
+   by running `ifconfig` on the Pi.
+
+The binary should run on the Pi and its output (if it has any) will appear in a pop-up console window. By default, the
+IDE uploads the binary to `/tmp` under the `root` user. It also removes the binary as soon as it finishes running. You
+will need to change this.
+
+1. Right click on the binary again and select "Debug As" -> "Debug Configurations"
+2. Navigate to the "Upload" tab
+3. Scroll to the bottom of the window (using the scrollbar) and uncheck "Remove uploaded components after session"
+
+Now when you run the binary, it should remain on the Pi in the `/tmp` folder.
+
+### Via SSH
+
+This is the preferred upload method since it doesn't require the Momentics IDE, which is bulky. It can also be done from
+the terminal alongside development.
+
+For both Windows and Linux, you can get a root shell on the Raspberry Pi using the `shh` command using
+`ssh root@<pi ip>`, where `<pi ip>` is the IP address of the Raspberry Pi (obtained by running `ifconfig` on the Pi).
+
+You will be prompted if you want to continue connecting. Enter `yes`. You will be asked for the `root` password. If
+you're not sure what the `root` password is, consult the [build file in the qnx-guide repository][rpi4-build]. It should
+be mentioned over the `/etc/shadow` file's definition.
+
+You will then receive a root shell. Multiple users can have a root shell, so you may develop in parallel with other
+members.
+
+In order to transfer files, you will use the `scp` command.
+
+#### Linux
+
+You will need to run `scp -O <local file> root@<pi ip>:/<destination>`. This will transfer your `local file` to the
+`destination` on the Pi. The destination can be a directory, or it can be a new file name/path if you want to change the
+file name. Consult the man pages for more information.
+
+The `-O` option is used to specify the legacy SCP protocol, which is what the Pi uses.
+
+#### Windows
+
+You will need to run `scp <local file> root@<pi ip>:/<destination>`. This will transfer your `local file` to the
+`destination` on the Pi. The destination can be a directory, or it can be a new file name/path if you want to change the
+file name.
+
+If you don't have the `scp` command on your machine, you may need to install [PuTTY](https://putty.org/).
+
 <!--- Links --->
 
 [contrib-guide]: https://github.com/CarletonURocketry/qnx-stack/blob/main/CONTRIBUTING.md
+[javadoc-docs]: https://www.tutorialspoint.com/java/java_documentation.htm
+[doxygen-docs]: https://www.doxygen.nl/
+[install-dev-tools]: https://github.com/CarletonURocketry/qnx-stack/wiki/Installing-QNX-Development-Tools
+[rpi4-build]: https://github.com/CarletonURocketry/qnx-guide/blob/main/rpi4.build
