@@ -83,12 +83,13 @@ heading.
 
 # Setting Up SSH on a New Image
 
-In order to set up SSH for remote login and SCP, follow the [QNX provided guide][qnx-ssh-guide] starting from step 3.
+The [build file][rpi4-build] created by CUInSpace contains a script to automatically start the SSH daemon using `sshd`.
+This script is located on the PATH, so you will only need to run `start_ssh.sh` from your shell on the Pi.
 
-To generate our keys, we will be using RSA. Please use the command:
-`ssh-keygen -t rsa -b 1024 -f /etc/ssh/ssh_host_rsa_key -N ''`
+This command will prompt you to generate an RSA SSH key if `ssh_host_rsa_key` isn't already present in `/etc/ssh/`.
+Please run the command you are prompted with to generate the key, and then attempt to run the SSH server again.
 
-Note that `sshd` needs to be run each time the Pi is booted.
+To learn more about the OpenSSH Daemon on QNX, please take a look at the [QNX provided guide][qnx-ssh-guide].
 
 <!--- Links --->
 
