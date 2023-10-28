@@ -20,6 +20,7 @@
         "editor.suggest.insertMode": "replace",
         "editor.semanticHighlighting.enabled": true,
 
-    }`
+    }
+```
 
 5. Save the settings.json file and finish.
