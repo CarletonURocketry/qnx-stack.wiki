@@ -1,4 +1,4 @@
-## To set up automatic clang formatting in VSCode on Windows, please follow this guide.
+## TSetting Up Automatic Clang Formatting
 
 1. Locate the .clang-format file on your machine by typing "where clang-format" into the command line and copy its path.
 2. Install the "Clang-Format" extension in VSCode by Xaver.
