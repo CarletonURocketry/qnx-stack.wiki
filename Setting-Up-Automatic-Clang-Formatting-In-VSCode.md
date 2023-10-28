@@ -5,7 +5,7 @@
 3. Open the VSCode settings.json file by navigating to file -> preferences -> settings or with the shortcut Ctrl + , . Select the file icon in the top right corner.
 4. Copy and paste the following code into the settings.json file, filling in the required fields: 
 
-```
+```json
 "clang-format.executable": "path to clang-format copied above",
     "clang-format.style": "path to .clang-format within the packager repo" ,
     "editor.codeActionsOnSave": {
@@ -20,6 +20,6 @@
         "editor.suggest.insertMode": "replace",
         "editor.semanticHighlighting.enabled": true,
 
-    }```
+    }`
 
 5. Save the settings.json file and finish.
