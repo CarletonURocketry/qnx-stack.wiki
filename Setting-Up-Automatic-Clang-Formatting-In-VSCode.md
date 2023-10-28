@@ -6,8 +6,8 @@
 4. Copy and paste the following code into the settings.json file, filling in the required fields: 
 
 `
-"clang-format.executable": ,
-    "clang-format.style": " ,
+"clang-format.executable": "path to clang-format copied above",
+    "clang-format.style": "path to .clang-format within the packager repo" ,
     "editor.codeActionsOnSave": {
         "source.fixAll": true
 
