@@ -1,14 +1,20 @@
 _Please note that this guide assumes that you have already created a myQNX account and been issued a license by
 CUInSpace executives._
 
-# QNX Software Center
+# Downloading QNX Software Center
 
-In order to download the QNX Software Center, you will need to visit [QNX's downloads page][qnx-sc-download]. From this
-page you will need to click "QNX Software Center" and select the build for your operating system (Windows or Linux).
+To download the QNX Software Center, visit [QNX's downloads page][qnx-sc-download]. From here, click
+"QNX Software Center" and select the build for your operating system (Windows or Linux).
 
-Installation notes are provided for both operating systems. Under the build description, click the link that says "See
-Installation/Release notes". At the bottom of the page that's opened, click "QNX Software Center 2.0: Installation
-Notes". You may follow the instructions for your operating system under the heading "Installing the QNX Software Center".
+If you're using Mac, the Mac version of the Software Centre is found in the `Archived Items` 
+folder on the QNX download page. Look for the `qnx-setup-#.#-#######-osx.pkg` file, and `^ + Right Click` the `Open` 
+button to run the installer. The most recent version of the Software Centre available is `1.7`, but the developer tools 
+`7.1` was available to install.
+
+Installation notes are provided for the different operating systems. Under the build description, click the link that 
+says "See Installation/Release notes". At the bottom of the page that's opened, click "QNX Software Center 2.0: 
+Installation Notes". You may follow the instructions for your operating system under the heading "Installing the 
+QNX Software Center".
 
 **Pick the default installation location.**
 
@@ -86,6 +92,30 @@ Run `pip install pyserial` to install the module.
 You can then use the tool to list connected serial devices using `python3 -m serial.tools.list_ports`.
 You can connect to a serial device using `python3 -m serial.tools.miniterm <port> 115200`.
 
+
+## Text Editors
+
+There are a lot of great options for text editors. Here are some good options if you don't know where to start:
+
+* [Visual Studio Code][vscode]
+
+* [CLion][clion]
+
+* [Sublime Text][sublime-text]
+
+* [Neovim][nvim]
+
+* [nano][nano]
+
+You can get a free education license to all the Jetbrains tools. Check out [this page][jetbrains-edu] for 
+more information. 
+
 <!--- Links --->
 
 [qnx-sc-download]: https://www.qnx.com/download/index.html
+[jetbrains-edu]: https://www.jetbrains.com/community/education/#students/
+[vscode]: https://code.visualstudio.com/
+[clion]: https://www.jetbrains.com/clion/
+[sublime-text]: https://www.sublimetext.com/
+[nvim]: https://neovim.io/
+[nano]: https://www.nano.ca/
