@@ -130,43 +130,120 @@ the environment variables printed out to your console. You can now use `qcc`.
 
 ### Mac
 
-Similarly to Linux, you need to `source` the `qnxsdp-env.sh` script in the `~/qnx710` directory. The full command is 
-`source qnxsdp-env.sh`, assuming that you selected the default install location. 
+Similarly to Linux, you need to `source` the `qnxsdp-env.sh` script in the `~/qnx710` directory. The full command is
+`source qnxsdp-env.sh`, assuming that you selected the default install location.
 
 However, since Mac defaults to `zsh`, when you try and run the above command you will likely get an error
 such as `This script can only be sourced from bash`. This error does not detract from zsh being better than bash.
 
-Enter the `bash` command in the terminal to switch to the Bash shell. The command prompt should look like 
+Enter the `bash` command in the terminal to switch to the Bash shell. The command prompt should look like
 `bash-#.#$`
 
-Now that you are in bash, enter the same `source qnxsdp-env.sh` command as above, and this time you should see all 
-the environment variables printed in the terminal. This operation isn't persistent, but if you want to make it 
-persistent, enter the following into your `.bashrc` file in your `home` directory: 
+Now that you are in bash, enter the same `source qnxsdp-env.sh` command as above, and this time you should see all
+the environment variables printed in the terminal. This operation isn't persistent, but if you want to make it
+persistent, enter the following into your `.bashrc` file in your `home` directory:
 
 `source ~/qnx710/qnxsdp-env.sh`
 
-After that, it will source the file each time you open the bash shell. You will know it works if the environment 
+After that, it will source the file each time you open the bash shell. You will know it works if the environment
 variables are displayed each time you launch bash, and if you can run the `qcc` command in the bash shell.
 
-
 ## Configuring Your Editor
+
+### LSP Compile Commands
 
 If your editor has a Language Server Protocol (LSP) which requires a `compile_commands.json` file to provide proper
 auto completion and linting (such as `clangd`), you should install the `compiledb` Python module.
 
-Use the following command:  `python3 -m pip install compiledb`
+Clangd in particular will throw errors using its default configuration. [You will need to give it a new "query driver"
+and modify your compile commands by hand.][nvim-discourse-clangd]
 
-### Linux
+In your generated `compile_commands.json` file (see the subheading for your OS to generate these), you will need to add
+two more arguments: `-D__QNXNTO__` and `-D__LITTLEENDIAN__`.
+
+You will also need to change all mentions of `qcc` to `aarch64-unknown-nto-qnx7.1.0-gcc`. Since `qcc` is a proprietary
+wrapper around `gcc`, clangd does not recognize it as a proper compiler. However, we can use the underlying `gcc` target
+compiler for `aarch64` in order to satisfy clangd instead.
+
+**`compiledb` generated output:**
+
+```json
+[
+  {
+    "directory": "/home/linguini/cuinspace/qnx-stack/fetcher/nto-x86_64-o",
+    "arguments": [
+      "/home/linguini/qnx710/host/linux/x86_64/usr/bin/qcc",
+      "-c",
+      "-Wall",
+      "-Wextra",
+      "-I.",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher/nto-x86_64-o",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher/src",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher/src/include",
+      "-I/home/linguini/qnx710/target/qnx7/usr/include",
+      "/home/linguini/cuinspace/qnx-stack/fetcher/src/main.c"
+    ],
+    "file": "/home/linguini/cuinspace/qnx-stack/fetcher/src/main.c"
+  }
+]
+```
+
+**Your modified output:**
+
+```json
+[
+  {
+    "directory": "/home/linguini/cuinspace/qnx-stack/fetcher/nto-x86_64-o",
+    "arguments": [
+      "/home/linguini/qnx710/host/linux/x86_64/usr/bin/aarch64-unknown-nto-qnx7.1.0-gcc",
+      "-c",
+      "-Wall",
+      "-Wextra",
+      "-I.",
+      "-D__QNXNTO__",
+      "-D__LITTLEENDIAN__",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher/nto-x86_64-o",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher/src",
+      "-I/home/linguini/cuinspace/qnx-stack/fetcher/src/include",
+      "-I/home/linguini/qnx710/target/qnx7/usr/include",
+      "/home/linguini/cuinspace/qnx-stack/fetcher/src/main.c"
+    ],
+    "file": "/home/linguini/cuinspace/qnx-stack/fetcher/src/main.c"
+  }
+]
+```
+
+As mentioned, you will also need to update the `--query-driver` command given to clangd. The easiest way to do this is
+to set an environment variable called `CLANGD_FLAGS` with your query driver flag. See the OS specific subheadings for
+this.
+
+#### Linux
 
 You can run `python3 -m compiledb make all` in the repository directory (do this on a per module basis instead of for
 the whole `qnx-stack` repository) to generate the `compile_commands.json` file. This will be ignored by git.
 
-### Windows
+To create the `CLANGD_FLAGS` environment variable, you can run:
+```bash
+export CLANGD_FLAGS="--query-driver=/home/<your username>/qnx710/host/linux/x86_64/usr/bin/*gcc"
+```
+To make this persistent, use this same command in your `.bashrc` file. It should be located within your home directory.
+
+#### Windows
 
 You can run `py -m compiledb make all` in the repository directory (do this on a per module basis instead of for the
 whole `qnx-stack` repository) to generate the `compile_commands.json` file. This will be ignored by git.
 
-### Mac
+To create the `CLANGD_FLAGS` environment variable, open the `System Properties` window (from the search bar), and click
+`Environment Variables`.
+
+Under either one of your system or user variables, click `New`. The variable name will be `CLANGD_FLAGS` and the value
+will be something like `--query-driver=C:/Users/<your username>/qnx710/host/win64/x86_64/usr/bin/*gcc`. Click `Ok`. If
+you already had a terminal open, you will need to use `refreshenv` for this to take into effect, or close and reopen
+your terminal.
+
+#### Mac
 
 Just follow the Linux configuration steps.
 
@@ -260,3 +337,4 @@ The `-O` option is used to specify the legacy SCP protocol, which is what the Pi
 [doxygen-docs]: https://www.doxygen.nl/
 [install-dev-tools]: https://github.com/CarletonURocketry/qnx-stack/wiki/Installing-QNX-Development-Tools
 [rpi4-build]: https://github.com/CarletonURocketry/qnx-guide/blob/main/rpi4.build
+[nvim-discourse-clangd]: https://neovim.discourse.group/t/clangd-creates-lots-of-errors-when-using-different-compiler-qcc/4437/13
