@@ -99,8 +99,6 @@ has been written.
 
 There are many different `@` tags in JavaDoc, but we will only use a subset.
 
-## Configuring Your Editor
-
 # Developing
 
 ## Setting Up The Environment
@@ -130,10 +128,33 @@ You will need to `source` the `qnxsdp-env.sh` script located in your `/qnx710` d
 should be `~/qnx710/qnxsdp-env.sh` (assuming you selected the default install location). Once sourced, you should see
 the environment variables printed out to your console. You can now use `qcc`.
 
+### Mac
+
+Similarly to Linux, you need to `source` the `qnxsdp-env.sh` script in the `~/qnx710` directory. The full command is 
+`source qnxsdp-env.sh`, assuming that you selected the default install location. 
+
+However, since Mac defaults to `zsh`, when you try and run the above command you will likely get an error
+such as `This script can only be sourced from bash`. This error does not detract from zsh being better than bash.
+
+Enter the `bash` command in the terminal to switch to the Bash shell. The command prompt should look like 
+`bash-#.#$`
+
+Now that you are in bash, enter the same `source qnxsdp-env.sh` command as above, and this time you should see all 
+the environment variables printed in the terminal. This operation isn't persistent, but if you want to make it 
+persistent, enter the following into your `.bashrc` file in your `home` directory: 
+
+`source ~/qnx710/qnxsdp-env.sh`
+
+After that, it will source the file each time you open the bash shell. You will know it works if the environment 
+variables are displayed each time you launch bash, and if you can run the `qcc` command in the bash shell.
+
+
 ## Configuring Your Editor
 
 If your editor has a Language Server Protocol (LSP) which requires a `compile_commands.json` file to provide proper
 auto completion and linting (such as `clangd`), you should install the `compiledb` Python module.
+
+Use the following command:  `python3 -m pip install compiledb`
 
 ### Linux
 
@@ -144,6 +165,10 @@ the whole `qnx-stack` repository) to generate the `compile_commands.json` file. 
 
 You can run `py -m compiledb make all` in the repository directory (do this on a per module basis instead of for the
 whole `qnx-stack` repository) to generate the `compile_commands.json` file. This will be ignored by git.
+
+### Mac
+
+Just follow the Linux configuration steps.
 
 # Testing On The Pi
 
@@ -219,6 +244,14 @@ You will need to run `scp <local file> root@<pi ip>:/<destination>`. This will t
 file name.
 
 If you don't have the `scp` command on your machine, you may need to install [PuTTY](https://putty.org/).
+
+#### Mac
+
+You will need to run `scp -O <local file> root@<pi ip>:/<destination>`. This will transfer your `local file` to the
+`destination` on the Pi. The destination can be a directory, or it can be a new file name/path if you want to change the
+file name. Consult the man pages for more information.
+
+The `-O` option is used to specify the legacy SCP protocol, which is what the Pi uses.
 
 <!--- Links --->
 
