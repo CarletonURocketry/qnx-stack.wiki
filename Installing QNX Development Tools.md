@@ -118,4 +118,4 @@ more information.
 [clion]: https://www.jetbrains.com/clion/
 [sublime-text]: https://www.sublimetext.com/
 [nvim]: https://neovim.io/
-[nano]: https://www.nano.ca/
+[nano]: https://www.nano-editor.org/
