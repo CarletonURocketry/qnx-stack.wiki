@@ -93,9 +93,9 @@ You can then use the tool to list connected serial devices using `python3 -m ser
 You can connect to a serial device using `python3 -m serial.tools.miniterm <port> 115200`.
 
 
-## Text Editors
+## Text Editors and IDE's
 
-There are a lot of great options for text editors. Here are some good options if you don't know where to start:
+There are a lot of great options for text editors and IDE's. Here are some good options if you don't know where to start:
 
 * [Visual Studio Code][vscode]
 
