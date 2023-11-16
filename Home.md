@@ -14,7 +14,7 @@ repositories can be found here:
 
 - [fetcher][fetcher-wiki]
 - [packager][packager-wiki]
-= [broadcaster][broadcaster-wiki]
+- [broadcaster][broadcaster-wiki]
 
 <!--- Links --->
 
