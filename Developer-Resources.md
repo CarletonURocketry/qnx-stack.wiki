@@ -59,8 +59,7 @@ is baked into the project Makefile. Run `make update` instead.
 
 ### Formatting
 
-All of the repositories enforce formatted code using `clang-format`. You do not need to install anything additional to
-use `clang-format` on your code; `git` comes with the utility, which you can use by running `git clang-format`.
+All of the repositories enforce formatted code using `clang-format`. You can download the files to build clang-format from their GitHub [here](https://github.com/llvm/llvm-project/releases). If you use Visual Studio Code, you can also get clang-format through the C/C++ extension. The tool comes with a git integration in the form of git-clang-format, which allows you to only format staged changes.
 
 Your workflow should be as follows:
 
@@ -149,6 +148,19 @@ After that, it will source the file each time you open the bash shell. You will 
 variables are displayed each time you launch bash, and if you can run the `qcc` command in the bash shell.
 
 ## Configuring Your Editor
+
+### Visual Studio Code
+
+As stated above, the C/C++ extension that Microsoft offers includes clang-format and other useful features for development. After installing the extension pack you can set up clang-format to format your modifications when a file is saved, saving you time. Under Settings > Editor, check Format On Save then set the Format On Save Mode to "modifications", and under Settings > Extensions > C/C++, set Clang_format_style to "file" and Formatting to "clangFormat".
+
+You can also configure a custom keyboard shortcut to make VSCode run the QNX environment variable script in your current terminal. Press ctrl+k then ctrl+s to open the keyboard shortcuts menu, then in the top right of the window click "Open Keyboard Shortcuts (JSON)". Add an entry to the list that looks like this, changing the key (keybinding) and text (what text you're entering in the terminal).
+```
+"key": "ctrl+k ctrl+t",
+"command": "workbench.action.terminal.sendSequence",
+"args": {
+  "text": "\"some_path\\qnx710\\qnxsdp-env.bat"\n" 
+}
+```
 
 ### LSP Compile Commands
 
