@@ -161,7 +161,7 @@ You can also configure a custom keyboard shortcut to make VSCode run the QNX env
   "text": "\"some_path\\qnx710\\qnxsdp-env.bat\"\n" 
 }
 ```
-If you're interested in automatically generating the comments for Doxygen, you can install the Doxygen Documentation Generator and set extension's Generic: Breif Template to be empty. The extension will automatically create Doxygen comments when you enter /** and press enter.
+If you're interested in automatically generating the comments for Doxygen, you can install the Doxygen Documentation Generator and set extension's Generic: Breif Template to be empty. The extension will automatically create Doxygen comments when you type /** and press enter.
 
 ### LSP Compile Commands
 
