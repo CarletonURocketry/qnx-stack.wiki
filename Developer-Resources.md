@@ -153,14 +153,15 @@ variables are displayed each time you launch bash, and if you can run the `qcc` 
 
 As stated above, the C/C++ extension that Microsoft offers includes clang-format and other useful features for development. After installing the extension pack you can set up clang-format to format your modifications when a file is saved, saving you time. Under Settings > Editor, check Format On Save then set the Format On Save Mode to "modifications", and under Settings > Extensions > C/C++, set Clang_format_style to "file" and Formatting to "clangFormat".
 
-You can also configure a custom keyboard shortcut to make VSCode run the QNX environment variable script in your current terminal. Press ctrl+k then ctrl+s to open the keyboard shortcuts menu, then in the top right of the window click "Open Keyboard Shortcuts (JSON)". Add an entry to the list that looks like this, changing the key (keybinding) and text (what text you're entering in the terminal).
+You can also configure a custom keyboard shortcut to make VSCode run the QNX environment variable script in your current terminal. Press ctrl+k then ctrl+s to open the keyboard shortcuts menu, then in the top right of the window click "Open Keyboard Shortcuts (JSON)". Add an entry to the list that looks like this, changing the key (keybinding) and text (what text you're entering in the terminal):
 ```
 "key": "ctrl+k ctrl+t",
 "command": "workbench.action.terminal.sendSequence",
 "args": {
-  "text": "\"some_path\\qnx710\\qnxsdp-env.bat"\n" 
+  "text": "\"some_path\\qnx710\\qnxsdp-env.bat\"\n" 
 }
 ```
+If you're interested in automatically generating the comments for Doxygen, you can install the Doxygen Documentation Generator and set extension's Generic: Breif Template to be empty. The extension will automatically create Doxygen comments when you enter /** and press enter.
 
 ### LSP Compile Commands
 
