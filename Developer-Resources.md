@@ -355,7 +355,7 @@ The `-O` option is used to specify the legacy SCP protocol, which is what the Pi
 
 In the qnx-stack directory, you can run the command `make deploy HOST=<pi ip> PORT=<port number>` (where the port is 12001 currently). You can combine this with the make command to make all your projects and deploy them to the Pi under `/tmp/<user>`, where `user` will be the user you're logged in as on your local machine.
 
-If you want to make a subproject and deploy it in one line, use the command `make <subproject> && make deploy HOST=<pi ip> PORT=<port>`. For example, if you were logged in as the user "abcde" and run the command `make fetcher && make deploy HOST=111.111.111.111 PORT=12001`, that would deploy a compiled binary for fetcher to `/tmp/abcde/fetcher`. You can then [use ssh to connect to the Pi](#via-ssh), and running the command `/tmp/abcde/fetcher` will run the program.
+If you want to make a subproject and deploy it in one line, you could use the command `make <subproject> && make deploy HOST=<pi ip> PORT=<port>`. For example, if you were logged in as the user "abcde" and run the command `make fetcher && make deploy HOST=111.111.111.111 PORT=12001`, that would deploy a compiled binary for fetcher to `/tmp/abcde/fetcher`. You can then [use ssh to connect to the Pi](#via-ssh), and running the command `/tmp/abcde/fetcher` will run the program.
 
 <!--- Links --->
 
