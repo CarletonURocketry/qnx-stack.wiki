@@ -323,6 +323,8 @@ be mentioned over the `/etc/shadow` file's definition.
 You will then receive a root shell. Multiple users can have a root shell, so you may develop in parallel with other
 members.
 
+You may need to provide the port to connect to as well (if your terminal does nothing after you run the ssh command above), which you can do by adding `-p 12001` to the above command.
+
 In order to transfer files, you will use the `scp` command.
 
 #### Linux
@@ -337,7 +339,7 @@ The `-O` option is used to specify the legacy SCP protocol, which is what the Pi
 
 You will need to run `scp <local file> root@<pi ip>:/<destination>`. This will transfer your `local file` to the
 `destination` on the Pi. The destination can be a directory, or it can be a new file name/path if you want to change the
-file name.
+file name. You may need to use the `-O` option, like with Linux or Mac.
 
 If you don't have the `scp` command on your machine, you may need to install [PuTTY](https://putty.org/).
 
@@ -348,6 +350,12 @@ You will need to run `scp -O <local file> root@<pi ip>:/<destination>`. This wil
 file name. Consult the man pages for more information.
 
 The `-O` option is used to specify the legacy SCP protocol, which is what the Pi uses.
+
+#### Alternative Deploy Method
+
+In the qnx-stack directory, you can run the command `make deploy HOST=<pi ip> PORT=<port number>` (where the port is 12001 currently). You can combine this with the make command to make all your projects and deploy them to the Pi under `/tmp/<user>`, where `user` will be the user you're logged in as on your local machine.
+
+If you want to make a subproject and deploy it in one line, use the command `make <subproject> && make deploy HOST=<pi ip> PORT=<port>`. For example, if you were logged in as the user "abcde" and run the command `make fetcher && make deploy HOST=111.111.111.111 PORT=12001`, that would deploy a compiled binary for fetcher to `/tmp/abcde/fetcher`. You can then [use ssh to connect to the Pi](#via-ssh), and running the command `/tmp/abcde/fetcher` will run the program.
 
 <!--- Links --->
 
